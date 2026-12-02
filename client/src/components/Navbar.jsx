@@ -4,11 +4,15 @@ import { ROLES } from '../constants/users.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import { StatusBadge } from './generic/Badge.jsx';
 
-const PUBLIC_LINKS = [];
+const PUBLIC_LINKS = [{ to: '/catalogue', label: 'Catalogue' }];
 
 const USER_LINKS = [];
 
-const ADMIN_LINKS = [{ to: '/admin/utilisateurs', label: 'Utilisateurs' }];
+const ADMIN_LINKS = [
+  { to: '/admin/materiel', label: 'Matériel' },
+  { to: '/admin/categories', label: 'Catégories' },
+  { to: '/admin/utilisateurs', label: 'Utilisateurs' },
+];
 
 export default function Navbar() {
   const { user, isAdmin, logout } = useAuth();

@@ -16,10 +16,9 @@ export default function HomePage() {
         <h1>Louez le matériel dont vous avez besoin</h1>
         <p>Audio, vidéo, informatique, outillage… réservez en quelques clics et suivez vos locations.</p>
         <div className="hero-actions">
-          {!user && <Link to="/connexion" className="btn btn-primary btn-lg">Se connecter</Link>}
+          <Link to="/catalogue" className="btn btn-primary btn-lg">Voir le catalogue</Link>
           {!user && <Link to="/inscription" className="btn btn-ghost btn-lg">Créer un compte</Link>}
-          {user && <Link to="/profil" className="btn btn-primary btn-lg">Mon profil</Link>}
-          {isAdmin && <Link to="/admin/utilisateurs" className="btn btn-ghost btn-lg">Gérer les utilisateurs</Link>}
+          {isAdmin && <Link to="/admin/materiel" className="btn btn-ghost btn-lg">Gérer le matériel</Link>}
         </div>
       </section>
 
