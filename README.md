@@ -151,6 +151,26 @@ Les erreurs ont la forme `{ error, details? }`.
 | PATCH   | `/users/:id/role`  | Admin    | Changer le rôle (pas le sien)                |
 | DELETE  | `/users/:id`       | Admin    | Supprimer (pas soi-même)                     |
 
+### Catégories
+
+| Méthode | Route             | Accès  | Description                                  |
+| ------- | ----------------- | ------ | -------------------------------------------- |
+| GET     | `/categories`     | Public | Liste avec nombre de matériels               |
+| GET     | `/categories/:id` | Public | Détail                                       |
+| POST    | `/categories`     | Admin  | Créer                                        |
+| PUT     | `/categories/:id` | Admin  | Modifier                                     |
+| DELETE  | `/categories/:id` | Admin  | Supprimer (refusé si elle contient du matériel) |
+
+### Matériel
+
+| Méthode | Route                          | Accès  | Description                                         |
+| ------- | ------------------------------ | ------ | --------------------------------------------------- |
+| GET     | `/equipments`                  | Public | Liste (filtres `categoryId`, `status`)              |
+| GET     | `/equipments/:id`              | Public | Détail                                              |
+| POST    | `/equipments`                  | Admin  | Créer                                               |
+| PATCH   | `/equipments/:id`              | Admin  | Modifier (partiel)                                  |
+| DELETE  | `/equipments/:id`              | Admin  | Supprimer (refusé s'il a un historique)             |
+
 ## Sécurité et droits
 
 Les droits sont **appliqués par l'API** : l'interface masque les actions non autorisées,
