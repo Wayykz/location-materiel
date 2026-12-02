@@ -5,8 +5,11 @@ import './utils/zodFr.js';
 import { config } from './config.js';
 import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js';
 import authRoutes from './routes/auth.routes.js';
+import availabilityRoutes from './routes/availability.routes.js';
 import categoriesRoutes from './routes/categories.routes.js';
 import equipmentsRoutes from './routes/equipments.routes.js';
+import reservationsRoutes from './routes/reservations.routes.js';
+import usageLogsRoutes from './routes/usageLogs.routes.js';
 import usersRoutes from './routes/users.routes.js';
 
 export function createApp() {
@@ -23,6 +26,9 @@ export function createApp() {
   app.use('/api/users', usersRoutes);
   app.use('/api/categories', categoriesRoutes);
   app.use('/api/equipments', equipmentsRoutes);
+  app.use('/api/equipments', availabilityRoutes);
+  app.use('/api/reservations', reservationsRoutes);
+  app.use('/api/usage-logs', usageLogsRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
