@@ -6,11 +6,13 @@ import { StatusBadge } from './generic/Badge.jsx';
 
 const PUBLIC_LINKS = [{ to: '/catalogue', label: 'Catalogue' }];
 
-const USER_LINKS = [];
+const USER_LINKS = [{ to: '/mes-reservations', label: 'Mes réservations' }];
 
 const ADMIN_LINKS = [
+  { to: '/admin/reservations', label: 'Réservations' },
   { to: '/admin/materiel', label: 'Matériel' },
   { to: '/admin/categories', label: 'Catégories' },
+  { to: '/admin/suivi', label: 'Suivi d’usage' },
   { to: '/admin/utilisateurs', label: 'Utilisateurs' },
 ];
 

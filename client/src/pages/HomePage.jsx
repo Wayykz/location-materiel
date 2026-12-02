@@ -18,6 +18,8 @@ export default function HomePage() {
         <div className="hero-actions">
           <Link to="/catalogue" className="btn btn-primary btn-lg">Voir le catalogue</Link>
           {!user && <Link to="/inscription" className="btn btn-ghost btn-lg">Créer un compte</Link>}
+          {user && !isAdmin && <Link to="/mes-reservations" className="btn btn-ghost btn-lg">Mes réservations</Link>}
+          {isAdmin && <Link to="/admin/reservations" className="btn btn-ghost btn-lg">Gérer les réservations</Link>}
           {isAdmin && <Link to="/admin/materiel" className="btn btn-ghost btn-lg">Gérer le matériel</Link>}
         </div>
       </section>
