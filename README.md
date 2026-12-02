@@ -167,9 +167,31 @@ Les erreurs ont la forme `{ error, details? }`.
 | ------- | ------------------------------ | ------ | --------------------------------------------------- |
 | GET     | `/equipments`                  | Public | Liste (filtres `categoryId`, `status`)              |
 | GET     | `/equipments/:id`              | Public | Détail                                              |
+| GET     | `/equipments/:id/availability` | Public | Périodes déjà réservées (sans info sur les clients) |
 | POST    | `/equipments`                  | Admin  | Créer                                               |
 | PATCH   | `/equipments/:id`              | Admin  | Modifier (partiel)                                  |
 | DELETE  | `/equipments/:id`              | Admin  | Supprimer (refusé s'il a un historique)             |
+
+### Réservations
+
+| Méthode | Route                         | Accès                  | Description                               |
+| ------- | ----------------------------- | ---------------------- | ----------------------------------------- |
+| GET     | `/reservations`               | Connecté               | Ses réservations (admin : toutes, filtre `userId`) |
+| POST    | `/reservations`               | Connecté               | Créer une demande                          |
+| GET     | `/reservations/:id`           | Propriétaire ou admin  | Détail                                    |
+| PATCH   | `/reservations/:id/cancel`    | Propriétaire ou admin  | Annuler (si en attente ou validée)        |
+| GET     | `/reservations/:id/logs`      | Propriétaire ou admin  | Historique d'usage de la réservation      |
+| POST    | `/reservations/:id/incidents` | Propriétaire ou admin  | Signaler un incident (location en cours)  |
+| PATCH   | `/reservations/:id/status`    | Admin                  | Valider / refuser (`APPROVED` / `REJECTED`) |
+| POST    | `/reservations/:id/checkout`  | Admin                  | Remise du matériel                        |
+| POST    | `/reservations/:id/return`    | Admin                  | Retour du matériel avec son état          |
+
+### Suivi d'usage
+
+| Méthode | Route         | Accès | Description                                               |
+| ------- | ------------- | ----- | --------------------------------------------------------- |
+| GET     | `/usage-logs` | Admin | Historique complet (filtres `type`, `equipmentId`)        |
+| POST    | `/usage-logs` | Admin | Enregistrer une maintenance (+ changement de statut)      |
 
 ## Sécurité et droits
 
