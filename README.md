@@ -284,4 +284,6 @@ location-materiel/
 
 ## Vidéo de démonstration
 
-Lien : _à compléter_
+Lien : https://youtu.be/eYVRnlBVEuU
+
+La vidéo (10 min, non répertoriée) montre le parcours utilisateur, le parcours administrateur, les restrictions d'accès et le composant générique `ResourceTable`. Les chapitres sont indiqués dans sa description.
